@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programação da Reunião do Meio de Semana</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background-color: #eef2f6;
+    color: #1f2937;
+    padding: 12px 8px 24px;
+    line-height: 1.4;
+  }
+
+  .standalone-nav {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .standalone-nav.bottom {
+    margin: 14px auto 0;
+  }
+  .nav-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 26px;
+    box-shadow: 0 3px 0 #94a3b8, 0 5px 10px rgba(15, 23, 42, 0.08);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    white-space: nowrap;
+  }
+  .nav-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #94a3b8, 0 1px 2px rgba(15, 23, 42, 0.1);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.1);
+    overflow: hidden;
+  }
+
+  .main-header {
+    background-color: #2c3545;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .weeks-wrapper {
+    padding: 12px 10px 18px;
+    background-color: #e2e8f0;
+  }
+
+  .week-1 {
+    --week-tint: #f3f8fc;
+    --week-header-bg: #dbeafe;
+    --week-accent: #1d4ed8;
+    --week-border: #93c5fd;
+  }
+
+  .week-2 {
+    --week-tint: #f2fbf7;
+    --week-header-bg: #d1fae5;
+    --week-accent: #047857;
+    --week-border: #6ee7b7;
+  }
+
+  .week-3 {
+    --week-tint: #f7f4fc;
+    --week-header-bg: #ede9fe;
+    --week-accent: #6d28d9;
+    --week-border: #c4b5fd;
+  }
+
+  .week-4 {
+    --week-tint: #fef7f0;
+    --week-header-bg: #ffedd5;
+    --week-accent: #c2410c;
+    --week-border: #fdba74;
+  }
+
+  .week-block {
+    background-color: var(--week-tint);
+    border: 2px solid var(--week-border);
+    border-top: 6px solid var(--week-accent);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .week-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .week-header {
+    background-color: var(--week-header-bg);
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid var(--week-border);
+  }
+
+  .week-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .president-info {
+    font-size: 13.5px;
+    color: #1e293b;
+    background-color: rgba(255, 255, 255, 0.72);
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+
+  .section-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.35px;
+    padding: 7px 12px;
+    text-transform: uppercase;
+  }
+
+  .sec-tesouros { background-color: #2f5e6e; }
+  .sec-ministerio { background-color: #b8860b; }
+  .sec-vida { background-color: #8c271e; }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .meta-prayer {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .item-list {
+    padding: 7px 8px;
+  }
+
+  .item-card {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    border-left: 4px solid var(--week-accent);
+  }
+
+  .item-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .item-list .item-card:nth-child(odd) {
+    background-color: #ffffff;
+  }
+
+  .item-list .item-card:nth-child(even) {
+    background-color: #e9edf2;
+  }
+
+  .item-part {
+    font-size: 13.5px;
+    color: #1f2937;
+    margin-bottom: 2px;
+  }
+
+  .item-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  @media (min-width: 680px) {
+    .item-list {
+      padding: 0;
+    }
+    .item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 0;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      border-left: 4px solid var(--week-accent);
+      padding: 9px 14px;
+    }
+    .item-list .item-card:nth-child(even) {
+      border-left-color: #475569;
+    }
+    .item-part {
+      margin-bottom: 0;
+      width: 62%;
+    }
+    .item-name {
+      text-align: right;
+      width: 38%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .meta-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .meta-prayer {
+      white-space: normal;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="standalone-nav">
+    <a class="nav-btn" href="index.html">Sábado</a>
+  </div>
+
+  <div class="container">
+    <div class="main-header">
+      PROGRAMAÇÃO DA REUNIÃO DO MEIO DE SEMANA — DEZEMBRO DE 2026
+    </div>
+
+    <div class="weeks-wrapper">
+      <!-- 5 DE JANEIRO -->
+      <div class="week-block week-1">
+        <div class="week-header">
+          <div class="week-title">5 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 11-12</div>
+          <div class="president-info">Presidente: <strong>Orlando Nagahata</strong></div>
+        </div>
+
+        <div class="meta-row">
+          <span>Cântico 83 e Oração</span>
+          <span class="meta-prayer">Oração: Orlando Nagahata</span>
+        </div>
+        <div class="meta-row">
+          <span>Comentários iniciais (1 min)</span>
+          <span></span>
+        </div>
+
+        <div class="section-title sec-tesouros">TESOUROS DA PALAVRA DE DEUS</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">1. "Talvez eles deem atenção" (10 min)</div>
+            <div class="item-name">Takeshi Saziki</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">2. Joias espirituais (10 min)</div>
+            <div class="item-name">Silvano Correia</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">3. Leitura da Bíblia (4 min)</div>
+            <div class="item-name">Mateus Saziki</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-ministerio">FAÇA SEU MELHOR NO MINISTÉRIO</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">4. Cultivando o interesse (3 min) — DE CASA EM CASA</div>
+            <div class="item-name">Katia Kido / Fabiana Uchida</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">5. Cultivando o interesse (4 min) — TESTEMUNHO INFORMAL</div>
+            <div class="item-name">Nancy Fukuioshi / Fernanda Saziki</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">6. O que você diria? (5 min)</div>
+            <div class="item-name">Orlando Nagahata /</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-vida">NOSSA VIDA CRISTÃ</div>
+        <div class="meta-row">
+          <span>Cântico 2</span>
+          <span></span>
+        </div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">7. Necessidades locais (15 min)</div>
+            <div class="item-name">Ronaldo Vacelli</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">8. Estudo bíblico de congregação (30 min)</div>
+            <div class="item-name">Flávio Daniel / Roberto Jitsuchaku</div>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>Comentários finais (3 min)</span>
+          <span></span>
+        </div>
+        <div class="meta-row">
+          <span>Cântico 164 e Oração</span>
+          <span class="meta-prayer">Oração: Masayuki Kasahara</span>
+        </div>
+      </div>
+
+      <!-- 12 DE JANEIRO -->
+      <div class="week-block week-2">
+        <div class="week-header">
+          <div class="week-title">12 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 13-14</div>
+          <div class="president-info">Presidente: <strong>Masayuki Kasahara</strong></div>
+        </div>
+
+        <div class="meta-row">
+          <span>Cântico 39 e Oração</span>
+          <span class="meta-prayer">Oração: Masayuki Kasahara</span>
+        </div>
+        <div class="meta-row">
+          <span>Comentários iniciais (1 min)</span>
+          <span></span>
+        </div>
+
+        <div class="section-title sec-tesouros">TESOUROS DA PALAVRA DE DEUS</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">1. Jeová valoriza os seus esforços de fazer o que é certo (10 min)</div>
+            <div class="item-name">Ronaldo Vacelli</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">2. Joias espirituais (10 min)</div>
+            <div class="item-name">Flávio Daniel</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">3. Leitura da Bíblia (4 min)</div>
+            <div class="item-name">Josue Ramos</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-ministerio">FAÇA SEU MELHOR NO MINISTÉRIO</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">4. Iniciando conversas (3 min) — TESTEMUNHO INFORMAL</div>
+            <div class="item-name">Silvano Correia / Ronaldo Vacelli</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">5. Cultivando o interesse (4 min) — TESTEMUNHO INFORMAL</div>
+            <div class="item-name">Roberto Jitsuchaku / Flávio Daniel</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">6. Explicando suas crenças (5 min) — DEMONSTRAÇÃO</div>
+            <div class="item-name">Masayuki Kasahara / Cleiton Kodama</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-vida">NOSSA VIDA CRISTÃ</div>
+        <div class="meta-row">
+          <span>Cântico 56</span>
+          <span></span>
+        </div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">7. Desenvolva uma forte identidade cristã enquanto você é jovem. (15 min) Consideração</div>
+            <div class="item-name">Silvano Correia</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">8. Estudo bíblico de congregação (30 min)</div>
+            <div class="item-name">Orlando Nagahata / Kayke Fukuioshi</div>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>Comentários finais (3 min)</span>
+          <span></span>
+        </div>
+        <div class="meta-row">
+          <span>Cântico 98 e Oração</span>
+          <span class="meta-prayer">Oração: Roberto Jitsuchaku</span>
+        </div>
+      </div>
+
+      <!-- 19 DE JANEIRO -->
+      <div class="week-block week-3">
+        <div class="week-header">
+          <div class="week-title">19 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 15-16</div>
+          <div class="president-info">Presidente: <strong>Ronaldo Vacelli</strong></div>
+        </div>
+
+        <div class="meta-row">
+          <span>Cântico 130 e Oração</span>
+          <span class="meta-prayer">Oração: Ronaldo Vacelli</span>
+        </div>
+        <div class="meta-row">
+          <span>Comentários iniciais (1 min)</span>
+          <span></span>
+        </div>
+
+        <div class="section-title sec-tesouros">TESOUROS DA PALAVRA DE DEUS</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">1. "Não me sentirei mais ofendido" (10 min)</div>
+            <div class="item-name">Orlando Nagahata</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">2. Joias espirituais (10 min)</div>
+            <div class="item-name">Takeshi Saziki</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">3. Leitura da Bíblia (4 min)</div>
+            <div class="item-name">Kayke Fukuioshi</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-ministerio">FAÇA SEU MELHOR NO MINISTÉRIO</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">4. Iniciando conversas (3 min) — TESTEMUNHO INFORMAL</div>
+            <div class="item-name">Fabiana Uchida / Dileuza Jitschaku</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">5. Cultivando o interesse (4 min) — DE CASA EM CASA</div>
+            <div class="item-name">Ami Vacelli / Raquel Leite</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">6. Explicando suas crenças (5 min) — DISCURSO</div>
+            <div class="item-name">Cleiton Kodama /</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-vida">NOSSA VIDA CRISTÃ</div>
+        <div class="meta-row">
+          <span>Cântico 58</span>
+          <span></span>
+        </div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">7. Não se esqueça de voltar (15 min) Consideração</div>
+            <div class="item-name">Masayuki Kasahara</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">8. Estudo bíblico de congregação (30 min)</div>
+            <div class="item-name">Flávio Daniel / Silvano Correia</div>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>Comentários finais (3 min)</span>
+          <span></span>
+        </div>
+        <div class="meta-row">
+          <span>Cântico 159 e Oração</span>
+          <span class="meta-prayer">Oração: Kayke Fukuioshi</span>
+        </div>
+      </div>
+
+      <!-- 26 DE JANEIRO -->
+      <div class="week-block week-4">
+        <div class="week-header">
+          <div class="week-title">26 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 17-18</div>
+          <div class="president-info">Presidente: <strong>Flávio Daniel</strong></div>
+        </div>
+
+        <div class="meta-row">
+          <span>Cântico 30 e Oração</span>
+          <span class="meta-prayer">Oração: Flávio Daniel</span>
+        </div>
+        <div class="meta-row">
+          <span>Comentários iniciais (1 min)</span>
+          <span></span>
+        </div>
+
+        <div class="section-title sec-tesouros">TESOUROS DA PALAVRA DE DEUS</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">1. Jeová nos considera responsáveis pelas nossas ações (10 min)</div>
+            <div class="item-name">Silvano Correia</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">2. Joias espirituais (10 min)</div>
+            <div class="item-name">Masayuki Kasahara</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">3. Leitura da Bíblia (4 min)</div>
+            <div class="item-name">Roberto Jitsuchaku</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-ministerio">FAÇA SEU MELHOR NO MINISTÉRIO</div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">4. Fazendo discípulos (2 min)</div>
+            <div class="item-name">Flávio Daniel /</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">5. Fazendo discípulos (3 min)</div>
+            <div class="item-name">Orlando Nagahata / Kayke Fukuioshi</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">6. Fazendo discípulos (3 min)</div>
+            <div class="item-name">Michelly Silva / Nancy Fukuioshi</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">7. Fazendo discípulos (4 min)</div>
+            <div class="item-name">Gloria Shimoyama / Raquel Leite</div>
+          </div>
+        </div>
+
+        <div class="section-title sec-vida">NOSSA VIDA CRISTÃ</div>
+        <div class="meta-row">
+          <span>Cântico 3</span>
+          <span></span>
+        </div>
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-part">8. Confie em Jeová ao passar por problemas de saúde (15 min) Consideração.</div>
+            <div class="item-name">Orlando Nagahata</div>
+          </div>
+          <div class="item-card">
+            <div class="item-part">8. Estudo bíblico de congregação (30 min)</div>
+            <div class="item-name">Ronaldo Vacelli / Roberto Jitsuchaku</div>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>Comentários finais (3 min)</span>
+          <span></span>
+        </div>
+        <div class="meta-row">
+          <span>Cântico 94 e Oração</span>
+          <span class="meta-prayer">Oração: Silvano Correia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="standalone-nav bottom">
+    <a class="nav-btn" href="index.html">Sábado</a>
+  </div>
+
+</body>
+</html>
+
+Para fechar o par no GitHub, basta criar o `index.html` com a página de Sábado e trocar os dois `href` do botão **Terça-feira** dele para `href="terca.html"`.
