@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Temas dos Discursos para o Público (Novembro - Dezembro 2026)</title>
+<title>Temas dos Discursos para o Público (Dezembro 2026 - Abril 2027)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -11,7 +11,7 @@
     background-color: #ffffff;
     color: #1f2937;
     padding: 0 0 24px;
-    line-height: 1.35;
+    line-height: 1.3;
     width: 100%;
     overflow-x: hidden;
   }
@@ -19,7 +19,7 @@
   .standalone-nav {
     width: 100%;
     margin: 0;
-    padding: 12px 12px 14px;
+    padding: 10px 12px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -27,7 +27,7 @@
     border-bottom: 1px solid #cbd5e1;
   }
   .standalone-nav.bottom {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     border-top: 1px solid #cbd5e1;
     border-bottom: none;
   }
@@ -40,7 +40,7 @@
     background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 100%);
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    padding: 10px 26px;
+    padding: 9px 24px;
     box-shadow: 0 3px 0 #94a3b8, 0 5px 10px rgba(15, 23, 42, 0.08);
     transition: transform 0.08s ease, box-shadow 0.08s ease;
     white-space: nowrap;
@@ -62,27 +62,27 @@
   .page-header {
     background-color: #1e293b;
     color: #ffffff;
-    padding: 12px 14px;
+    padding: 11px 14px;
     text-align: center;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     letter-spacing: 0.3px;
   }
   .months-wrapper {
-    padding: 0 0 16px;
+    padding: 0 0 12px;
     background-color: #ffffff;
   }
   .month-banner {
     background-color: #334155;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 8px 14px;
+    padding: 6px 14px;
     border-radius: 0;
     margin: 0;
     letter-spacing: 0.4px;
   }
-  .month-banner.dec { margin-top: 14px; }
+  .month-banner.next { margin-top: 10px; }
 
   .card-1 { --tint: #f3f8fc; --head: #dbeafe; --accent: #1d4ed8; --border: #93c5fd; }
   .card-2 { --tint: #f2fbf7; --head: #d1fae5; --accent: #047857; --border: #6ee7b7; }
@@ -92,7 +92,7 @@
   .meeting-card {
     background-color: var(--tint);
     border: none;
-    border-top: 4px solid var(--accent);
+    border-top: 3px solid var(--accent);
     border-radius: 0;
     overflow: hidden;
     margin-bottom: 0;
@@ -101,7 +101,7 @@
 
   .meeting-top {
     background-color: var(--head);
-    padding: 8px 14px;
+    padding: 6px 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -109,16 +109,16 @@
     border-bottom: 1px solid var(--border);
   }
   .meeting-date {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #0f172a;
     white-space: nowrap;
-    background-color: rgba(255, 255, 255, 0.78);
-    padding: 2px 8px;
-    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 2px 7px;
+    border-radius: 4px;
   }
   .meeting-theme {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #0f172a;
     flex: 1;
@@ -127,60 +127,59 @@
   .discourse-num {
     background-color: var(--accent);
     color: #ffffff;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
     white-space: nowrap;
   }
 
-  .roles-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    padding: 8px 12px;
-  }
-  .role-item {
+  .roles-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     background-color: #ffffff;
-    border: 1px solid rgba(100, 116, 139, 0.28);
-    border-left: 4px solid var(--accent);
-    border-radius: 5px;
-    padding: 5px 8px;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.25);
   }
-  .role-item:nth-child(even) {
-    background-color: #f1f5f9;
+  .role-cell {
+    flex: 1 1 150px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    color: #0f172a;
+    border-right: 1px solid rgba(100, 116, 139, 0.28);
+    border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+    word-break: break-word;
+  }
+  .role-cell:last-child {
+    border-right: none;
   }
   .role-label {
-    display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
     color: #475569;
-    letter-spacing: 0.3px;
-    margin-bottom: 1px;
+    margin-right: 4px;
   }
   .role-value {
-    display: block;
-    font-size: 13px;
     font-weight: 700;
     color: #0f172a;
-    word-break: break-word;
   }
 
   .visit-bar {
-    margin: 0 12px 8px;
-    padding: 5px 10px;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px dashed var(--border);
-    border-radius: 5px;
+    padding: 4px 12px;
+    background-color: rgba(255, 255, 255, 0.72);
+    border-bottom: 1px solid rgba(100, 116, 139, 0.22);
     font-size: 12px;
     color: #334155;
   }
   .visit-bar strong { color: #0f172a; }
 
-  @media (max-width: 600px) {
-    .roles-row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 720px) {
+    .roles-line {
+      flex-wrap: nowrap;
+    }
+    .role-cell {
+      flex: 1 1 0;
+      border-bottom: none;
     }
   }
 </style>
@@ -193,112 +192,11 @@
 
   <div class="container">
     <div class="page-header">
-      Temas dos Discursos para o Público (Novembro - Dezembro 2026)
+      Temas dos Discursos para o Público (Dezembro 2026 - Abril 2027)
     </div>
 
     <div class="months-wrapper">
-      <div class="month-banner">NOVEMBRO DE 2026</div>
-
-      <div class="meeting-card card-1">
-        <div class="meeting-top">
-          <span class="meeting-date">7/Nov.</span>
-          <span class="meeting-theme">Tome posição contra o Diabo!</span>
-          <span class="discourse-num">N° 131</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">S.Correia</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">F.Daniel</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">T.Saziki</span></div>
-        </div>
-        <div class="visit-bar"><strong>Visita a outra Cong.:</strong> Y.Kasai (Tokyo)</div>
-      </div>
-
-      <div class="meeting-card card-2">
-        <div class="meeting-top">
-          <span class="meeting-date">14/Nov.</span>
-          <span class="meeting-theme">Reunião Especial</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">—</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">S.Correia</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">—</span></div>
-        </div>
-      </div>
-
-      <div class="meeting-card card-3">
-        <div class="meeting-top">
-          <span class="meeting-date">21/Nov.</span>
-          <span class="meeting-theme">Mantenha a identidade cristä</span>
-          <span class="discourse-num">N° 160</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">Y.Kasai</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">M.Kasahara</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">R.Vacelli</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">F.Daniel</span></div>
-        </div>
-        <div class="visit-bar"><strong>Visita a outra Cong.:</strong> O.Nagahata (Fukui)</div>
-      </div>
-
-      <div class="meeting-card card-4">
-        <div class="meeting-top">
-          <span class="meeting-date">28/Nov.</span>
-          <span class="meeting-theme">Visita do Superintendente de Circuito — Quem realmente governa o mundo?</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">H.Umemura</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">Y.Kasai</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">—</span></div>
-        </div>
-      </div>
-
-      <div class="month-banner dec">DEZEMBRO DE 2026</div>
-
-      <div class="meeting-card card-1">
-        <div class="meeting-top">
-          <span class="meeting-date">5/Dez.</span>
-          <span class="meeting-theme">Como mostrar amor num mundo egoista</span>
-          <span class="discourse-num">N° 112</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">R.Vacelli</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">T.Saziki</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">S.Correia</span></div>
-        </div>
-      </div>
-
-      <div class="meeting-card card-2">
-        <div class="meeting-top">
-          <span class="meeting-date">12Dez/.</span>
-          <span class="meeting-theme">Tenha fé nas boas novas</span>
-          <span class="discourse-num">N° 47</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">F.Daniel</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">R.Vacelli</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">K.Fukuoshi</span></div>
-        </div>
-        <div class="visit-bar"><strong>Visita a outra Cong.:</strong> O.Nagahata (Kennokodai)</div>
-      </div>
-
-      <div class="meeting-card card-3">
-        <div class="meeting-top">
-          <span class="meeting-date">19/Dez.</span>
-          <span class="meeting-theme">Como fazer amizades fortes e verdadeiras</span>
-          <span class="discourse-num">N° 100</span>
-        </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">K.Harimoto (Nanao-Ishikawa ken)</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">R.Vacelli</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">R.Jitsuchaku</span></div>
-        </div>
-      </div>
+      <div class="month-banner">DEZEMBRO DE 2026</div>
 
       <div class="meeting-card card-4">
         <div class="meeting-top">
@@ -306,13 +204,258 @@
           <span class="meeting-theme">Como encontrar segurança num mundo perigoso</span>
           <span class="discourse-num">N° 159</span>
         </div>
-        <div class="roles-row">
-          <div class="role-item"><span class="role-label">Orador</span><span class="role-value">F.Daniel</span></div>
-          <div class="role-item"><span class="role-label">Presidente</span><span class="role-value">S.Correia</span></div>
-          <div class="role-item"><span class="role-label">Sentinela</span><span class="role-value">O.Nagahata</span></div>
-          <div class="role-item"><span class="role-label">Leitor</span><span class="role-value">Y.Pereira</span></div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">S.Correia</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">Y.Pereira</span></div>
         </div>
         <div class="visit-bar"><strong>Visita a outra Cong.:</strong> O.Nagahata (Chiba)</div>
+      </div>
+
+      <div class="month-banner next">JANEIRO DE 2027</div>
+
+      <div class="meeting-card card-1">
+        <div class="meeting-top">
+          <span class="meeting-date">2/Jan.</span>
+          <span class="meeting-theme">Quem vai salvar o nosso planeta?</span>
+          <span class="discourse-num">N° 130</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">M.Kasahara</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">Y.Pereira</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-2">
+        <div class="meeting-top">
+          <span class="meeting-date">9/Jan.</span>
+          <span class="meeting-theme">Você vai ser corajoso e adorar ao Deus verdadeiro?</span>
+          <span class="discourse-num">N° 57</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">S.Correia</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">K.Fukuioshi</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-3">
+        <div class="meeting-top">
+          <span class="meeting-date">16/Jan.</span>
+          <span class="meeting-theme">Você vai ser marcado para sobreviver?</span>
+          <span class="discourse-num">N° 34</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">E.Asano (Yokokura)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">S.Correia</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-4">
+        <div class="meeting-top">
+          <span class="meeting-date">23/Jan.</span>
+          <span class="meeting-theme">Olhemos os jovens do ponto de vista de Jeová</span>
+          <span class="discourse-num">N° 118</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">M.Kasahara</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">T.Saziki</span></div>
+        </div>
+        <div class="visit-bar"><strong>Visita a outra Cong.:</strong> O.Nagahata (Chiba)</div>
+      </div>
+
+      <div class="meeting-card card-1">
+        <div class="meeting-top">
+          <span class="meeting-date">30/Jan.</span>
+          <span class="meeting-theme">Quem está qualificado para governar a humanidade?</span>
+          <span class="discourse-num">N° 170</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">R.Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">F.Daniel</span></div>
+        </div>
+      </div>
+
+      <div class="month-banner next">FEVEREIRO DE 2027</div>
+
+      <div class="meeting-card card-2">
+        <div class="meeting-top">
+          <span class="meeting-date">6/Fev.</span>
+          <span class="meeting-theme">Será que os cristãos precisam guardar o sábado?</span>
+          <span class="discourse-num">N° 134</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">R.Jitsuchaku</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-3">
+        <div class="meeting-top">
+          <span class="meeting-date">13/Fev.</span>
+          <span class="meeting-theme">Existe uma religião verdadeira do ponto de vista de Deus?</span>
+          <span class="discourse-num">N° 173</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">H.Correia (Nishio)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">S.Correia</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">K.Fukuioshi</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-4">
+        <div class="meeting-top">
+          <span class="meeting-date">20/Fev.</span>
+          <span class="meeting-theme">Assembleia de Circuito</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">—</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">—</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">—</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">—</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-1">
+        <div class="meeting-top">
+          <span class="meeting-date">27/Fev.</span>
+          <span class="meeting-theme">Por que refugiar-se em Jeová</span>
+          <span class="discourse-num">N° 142</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">W. Yamada (Oizumi)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">F.Daniel</span></div>
+        </div>
+      </div>
+
+      <div class="month-banner next">MARÇO DE 2027</div>
+
+      <div class="meeting-card card-2">
+        <div class="meeting-top">
+          <span class="meeting-date">6/Mar.</span>
+          <span class="meeting-theme">O que prova que a Bíblia é autêntica?</span>
+          <span class="discourse-num">N° 175</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">M.Kasahara</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">T.Saziki</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-3">
+        <div class="meeting-top">
+          <span class="meeting-date">13/Mar.</span>
+          <span class="meeting-theme">Será que é possível viver sem medo?</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">E. Uyemura (Toyokawa)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">R.Jitsuchaku</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-4">
+        <div class="meeting-top">
+          <span class="meeting-date">20/Mar.</span>
+          <span class="meeting-theme">Tudo o que Deus nos pede é para o nosso bem</span>
+          <span class="discourse-num">N° 43</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">F.Hirakawa (Brasil)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">K.Fukuioshi</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-1">
+        <div class="meeting-top">
+          <span class="meeting-date">27/Mar.</span>
+          <span class="meeting-theme">A morte é o fim de tudo?</span>
+          <span class="discourse-num">N° 184</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">M.Kasahara</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">F.Daniel</span></div>
+        </div>
+      </div>
+
+      <div class="month-banner next">ABRIL DE 2027</div>
+
+      <div class="meeting-card card-2">
+        <div class="meeting-top">
+          <span class="meeting-date">3/Abr.</span>
+          <span class="meeting-theme">Os olhos de Jeová estão em todo lugar</span>
+          <span class="discourse-num">N° 74</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">Naoshi (Yamanashi)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">T.Saziki</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-3">
+        <div class="meeting-top">
+          <span class="meeting-date">10/Abr.</span>
+          <span class="meeting-theme">Que provas temos que Deus existe?</span>
+          <span class="discourse-num">N° 4</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">R. Vacelli</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">R.Jitsuchaku</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-4">
+        <div class="meeting-top">
+          <span class="meeting-date">17/Abr.</span>
+          <span class="meeting-theme">Imite a Misericórdia de Jeová</span>
+          <span class="discourse-num">N° 7</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">F.Daniel</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">T.Saziki</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">K.Fukuioshi</span></div>
+        </div>
+      </div>
+
+      <div class="meeting-card card-1">
+        <div class="meeting-top">
+          <span class="meeting-date">24/Abr.</span>
+          <span class="meeting-theme">Sirva em união com o povo de Deus</span>
+          <span class="discourse-num">N° 186</span>
+        </div>
+        <div class="roles-line">
+          <div class="role-cell"><span class="role-label">Orador:</span><span class="role-value">Y. Konno (Oizumi)</span></div>
+          <div class="role-cell"><span class="role-label">Presidente:</span><span class="role-value">M.Kasahara</span></div>
+          <div class="role-cell"><span class="role-label">Sentinela:</span><span class="role-value">O.Nagahata</span></div>
+          <div class="role-cell"><span class="role-label">Leitor:</span><span class="role-value">F.Daniel</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -323,3 +466,4 @@
 
 </body>
 </html>
+```[cite: 9]
