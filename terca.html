@@ -13,22 +13,28 @@
 
   body {
     font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
-    background-color: #eef2f6;
+    background-color: #ffffff;
     color: #1f2937;
-    padding: 12px 8px 24px;
+    padding: 0 0 24px;
     line-height: 1.4;
+    width: 100%;
+    overflow-x: hidden;
   }
 
   .standalone-nav {
     width: 100%;
-    max-width: 900px;
-    margin: 0 auto 14px;
+    margin: 0;
+    padding: 12px 12px 14px;
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
   }
   .standalone-nav.bottom {
-    margin: 14px auto 0;
+    margin: 14px 0 0;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: none;
   }
   .nav-btn {
     display: inline-block;
@@ -51,11 +57,11 @@
 
   .container {
     width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.1);
+    border-radius: 0;
+    box-shadow: none;
     overflow: hidden;
   }
 
@@ -71,8 +77,8 @@
   }
 
   .weeks-wrapper {
-    padding: 12px 10px 18px;
-    background-color: #e2e8f0;
+    padding: 0;
+    background-color: #ffffff;
   }
 
   .week-1 {
@@ -105,16 +111,12 @@
 
   .week-block {
     background-color: var(--week-tint);
-    border: 2px solid var(--week-border);
+    border: none;
     border-top: 6px solid var(--week-accent);
-    border-radius: 8px;
+    border-radius: 0;
     overflow: hidden;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  }
-
-  .week-block:last-child {
     margin-bottom: 0;
+    box-shadow: none;
   }
 
   .week-header {
@@ -147,7 +149,7 @@
     font-weight: 700;
     font-size: 12.5px;
     letter-spacing: 0.35px;
-    padding: 7px 12px;
+    padding: 8px 14px;
     text-transform: uppercase;
   }
 
@@ -160,7 +162,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 7px 12px;
+    padding: 8px 14px;
     background-color: rgba(255, 255, 255, 0.65);
     border-bottom: 1px solid rgba(148, 163, 184, 0.35);
     font-size: 13px;
@@ -174,19 +176,16 @@
   }
 
   .item-list {
-    padding: 7px 8px;
+    padding: 0;
   }
 
   .item-card {
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    border-radius: 5px;
-    border: 1px solid rgba(100, 116, 139, 0.35);
-    border-left: 4px solid var(--week-accent);
-  }
-
-  .item-card:last-child {
+    padding: 9px 14px;
     margin-bottom: 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+    border-left: 4px solid var(--week-accent);
   }
 
   .item-list .item-card:nth-child(odd) {
@@ -210,20 +209,12 @@
   }
 
   @media (min-width: 680px) {
-    .item-list {
-      padding: 0;
-    }
     .item-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 0;
-      border-radius: 0;
-      border: none;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
-      border-left: 4px solid var(--week-accent);
-      padding: 9px 14px;
+      padding: 10px 18px;
     }
     .item-list .item-card:nth-child(even) {
       border-left-color: #475569;
@@ -253,7 +244,7 @@
 <body>
 
   <div class="standalone-nav">
-    <a class="nav-btn" href="index.html">Sábado</a>
+    <a class="nav-btn" href="https://vacelle-lang.github.io/Congregacao-Isesaki/">ver Sabado</a>
   </div>
 
   <div class="container">
@@ -262,7 +253,6 @@
     </div>
 
     <div class="weeks-wrapper">
-      <!-- 5 DE JANEIRO -->
       <div class="week-block week-1">
         <div class="week-header">
           <div class="week-title">5 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 11-12</div>
@@ -335,7 +325,6 @@
         </div>
       </div>
 
-      <!-- 12 DE JANEIRO -->
       <div class="week-block week-2">
         <div class="week-header">
           <div class="week-title">12 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 13-14</div>
@@ -408,7 +397,6 @@
         </div>
       </div>
 
-      <!-- 19 DE JANEIRO -->
       <div class="week-block week-3">
         <div class="week-header">
           <div class="week-title">19 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 15-16</div>
@@ -481,7 +469,6 @@
         </div>
       </div>
 
-      <!-- 26 DE JANEIRO -->
       <div class="week-block week-4">
         <div class="week-header">
           <div class="week-title">26 DE JANEIRO &nbsp;|&nbsp; EZEQUIEL 17-18</div>
@@ -561,10 +548,8 @@
   </div>
 
   <div class="standalone-nav bottom">
-    <a class="nav-btn" href="index.html">Sábado</a>
+    <a class="nav-btn" href="https://vacelle-lang.github.io/Congregacao-Isesaki/">ver Sabado</a>
   </div>
 
 </body>
 </html>
-
-Para fechar o par no GitHub, basta criar o `index.html` com a página de Sábado e trocar os dois `href` do botão **Terça-feira** dele para `href="terca.html"`.
